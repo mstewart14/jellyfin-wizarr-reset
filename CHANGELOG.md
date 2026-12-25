@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- The plugin now has a logo, shown on its card in Jellyfin's plugin list and catalog, also for manual installs.
+- No change to how resets work.
+
 ## 1.0.1
 
 First public release.
