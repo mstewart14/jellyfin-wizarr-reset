@@ -6,6 +6,7 @@
     "overview": "E-mailed Wizarr reset links instead of PIN files.",
     "owner": "mstewart14",
     "category": "Authentication",
+    "imageUrl": "https://raw.githubusercontent.com/mstewart14/jellyfin-wizarr-reset/main/images/thumb.png",
     "versions": [
       {
         "version": "1.0.1.0",

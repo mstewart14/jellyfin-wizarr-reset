@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Wizarr Password Reset</title>
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="70" y1="70" x2="442" y2="442">
+      <stop offset="0" stop-color="#AA5CC3"/>
+      <stop offset="1" stop-color="#00A4DC"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#g)" stroke-width="46" stroke-linecap="round">
+    <path d="M94.3,203.5 A170,170 0 0 1 369.8,129.7"/>
+    <path d="M417.7,308.5 A170,170 0 0 1 142.2,382.3"/>
+  </g>
+  <g fill="url(#g)" stroke="url(#g)" stroke-width="12" stroke-linejoin="round">
+    <path d="M404.5,91.0 L421.8,176.5 L335.0,168.3 Z"/>
+    <path d="M107.5,421.0 L90.2,335.5 L177.0,343.7 Z"/>
+  </g>
+  <g fill="url(#g)">
+    <path fill-rule="evenodd" d="M190,198 a58,58 0 1 0 0.1,0 Z M190,233 a23,23 0 1 1 -0.1,0 Z"/>
+    <rect x="236" y="238" width="146" height="36" rx="10"/>
+    <rect x="322" y="262" width="28" height="46" rx="7"/>
+    <rect x="358" y="262" width="24" height="34" rx="7"/>
+  </g>
+</svg>

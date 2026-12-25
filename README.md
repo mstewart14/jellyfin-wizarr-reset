@@ -1,3 +1,5 @@
+<p align="center"><img src="images/logo.svg" width="160" alt=""></p>
+
 # Wizarr Password Reset for Jellyfin
 
 When someone presses **Forgot password** in Jellyfin, this plugin e-mails them a one-time
