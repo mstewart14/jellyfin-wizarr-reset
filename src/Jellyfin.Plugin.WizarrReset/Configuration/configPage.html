@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Wizarr Password Reset</title>
+</head>
+<body>
+<div id="WizarrResetConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
+    <div data-role="content">
+        <div class="content-primary">
+            <form id="WizarrResetForm">
+                <div class="verticalSection">
+                    <h2 class="sectionTitle">Wizarr Password Reset</h2>
+                    <p>"Forgot password" sends the user a one-time Wizarr link by e-mail. It applies to users whose
+                        password reset provider is <em>Wizarr (e-mailed reset link)</em>: set that per user, or with the buttons at the bottom.
+                        The check buttons save the form first, then test what was saved.</p>
+                </div>
+
+                <fieldset class="verticalSection verticalSection-extrabottompadding">
+                    <legend><h3>Wizarr</h3></legend>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="url" id="WizarrUrl" label="Wizarr URL (as Jellyfin reaches it)">
+                        <div class="fieldDescription">For example http://wizarr:5690. Jellyfin sends the API key here, and nowhere else: redirects are not followed.</div>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="password" id="WizarrApiKey" label="Wizarr API key" autocomplete="off">
+                        <div class="fieldDescription secretHint">Wizarr: Settings, API keys.</div>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="url" id="WizarrPublicUrl" label="Public Wizarr URL (for links in e-mails)">
+                        <div class="fieldDescription">The address users open, for example https://wizarr.example.com. Empty: the Wizarr URL above.</div>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="text" id="WizarrServerName" label="Server name in Wizarr (optional)">
+                        <div class="fieldDescription">The name this Jellyfin server has in Wizarr's server list, not Jellyfin's own server name. Leave empty when Wizarr manages one Jellyfin server. "Save and check Wizarr" lists the names.</div>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="text" id="CheckUsername" label="Jellyfin username to look up (optional)" autocomplete="off">
+                    </div>
+                    <button is="emby-button" type="button" id="CheckWizarr" class="raised button-alt block"><span>Save and check Wizarr</span></button>
+                    <p class="fieldDescription" id="CheckWizarrResult" role="status"></p>
+                </fieldset>
+
+                <fieldset class="verticalSection verticalSection-extrabottompadding">
+                    <legend><h3>E-mail</h3></legend>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="text" id="SmtpHost" label="SMTP host">
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="SmtpPort" label="SMTP port" min="1" max="65535">
+                        <div class="fieldDescription">Usually 587 with STARTTLS. Port 465 (implicit TLS) is not supported.</div>
+                    </div>
+                    <div class="checkboxContainer">
+                        <label><input is="emby-checkbox" type="checkbox" id="SmtpStartTls"><span>Use STARTTLS</span></label>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="text" id="SmtpUsername" label="SMTP username" autocomplete="off">
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="password" id="SmtpPassword" label="SMTP password" autocomplete="new-password">
+                        <div class="fieldDescription secretHint"></div>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="email" id="FromAddress" label="Sender address">
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="text" id="FromName" label="Sender name">
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="text" id="EmailSubject" label="Subject">
+                    </div>
+                    <div class="inputContainer">
+                        <label class="inputLabel" for="EmailBody" style="display:block">E-mail text</label>
+                        <textarea id="EmailBody" rows="12" class="emby-textarea" style="width:100%;box-sizing:border-box;resize:vertical"></textarea>
+                        <div class="fieldDescription">Placeholders: {username}, {server}, {link} (required), {expires}. An HTML copy is made automatically.</div>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="email" id="CheckEmailTo" label="Send a test e-mail to" autocomplete="off">
+                    </div>
+                    <button is="emby-button" type="button" id="CheckEmail" class="raised button-alt block"><span>Save and send test e-mail</span></button>
+                    <p class="fieldDescription" id="CheckEmailResult" role="status"></p>
+                </fieldset>
+
+                <fieldset class="verticalSection verticalSection-extrabottompadding">
+                    <legend><h3>Behaviour</h3></legend>
+                    <div class="inputContainer">
+                        <label class="inputLabel" for="ConfirmationMessage" style="display:block">Message after "Forgot password"</label>
+                        <textarea id="ConfirmationMessage" rows="4" class="emby-textarea" style="width:100%;box-sizing:border-box;resize:vertical"></textarea>
+                        <div class="fieldDescription">Every app shows this, whether or not an e-mail goes out. Plain text.</div>
+                    </div>
+                    <div class="checkboxContainer">
+                        <label><input is="emby-checkbox" type="checkbox" id="AllowOutsideNetwork"><span>Answer requests from outside the local network</span></label>
+                    </div>
+                    <div class="checkboxContainer">
+                        <label><input is="emby-checkbox" type="checkbox" id="ExcludeAdministrators"><span>Keep administrators on Jellyfin's PIN reset</span></label>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="UserCooldownMinutes" label="Minutes between e-mails to one user" min="1" max="1440">
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="MaxEmailsPerHour" label="Most reset e-mails per hour, all users" min="1" max="1000">
+                    </div>
+                </fieldset>
+
+                <fieldset class="verticalSection verticalSection-extrabottompadding">
+                    <legend><h3>Users</h3></legend>
+                    <p id="UserSummary"></p>
+                    <div class="checkboxContainer">
+                        <label><input is="emby-checkbox" type="checkbox" id="AssignToNewUsers"><span>Give new users the Wizarr reset</span></label>
+                    </div>
+                    <button is="emby-button" type="button" id="AssignAll" class="raised button-alt block"><span>Give all users the Wizarr reset</span></button>
+                    <button is="emby-button" type="button" id="RestoreAll" class="raised button-alt block"><span>Give all users Jellyfin's PIN reset back</span></button>
+                    <div class="fieldDescription">Before you uninstall this plugin, give everyone the PIN reset back.</div>
+                </fieldset>
+
+                <button is="emby-button" type="submit" class="raised button-submit block"><span>Save</span></button>
+            </form>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        (function () {
+            const pluginId = '544ce727-0fa1-4fb2-b67a-e8cd0ef0def7';
+            const page = document.querySelector('#WizarrResetConfigPage');
+            const $ = (id) => page.querySelector('#' + id);
+            const textFields = ['WizarrUrl', 'WizarrPublicUrl', 'WizarrServerName', 'SmtpHost', 'SmtpUsername',
+                'FromAddress', 'FromName', 'EmailSubject', 'EmailBody', 'ConfirmationMessage'];
+            const numberFields = ['SmtpPort', 'UserCooldownMinutes', 'MaxEmailsPerHour'];
+            const checkFields = ['SmtpStartTls', 'AllowOutsideNetwork', 'ExcludeAdministrators', 'AssignToNewUsers'];
+            // Saved secrets are never put back into the page; an empty field keeps the saved value.
+            const secretFields = ['WizarrApiKey', 'SmtpPassword'];
+
+            function post(path, body) {
+                return ApiClient.ajax({
+                    type: 'POST',
+                    url: ApiClient.getUrl('WizarrReset/' + path),
+                    data: JSON.stringify(body || {}),
+                    contentType: 'application/json',
+                    dataType: 'json'
+                });
+            }
+
+            function show(id, result) {
+                const el = $(id);
+                el.textContent = result.Message;
+                el.style.color = result.Ok ? 'var(--theme-primary-color, #00a4dc)' : '#cc3333';
+            }
+
+            const wizarrProvider = 'Jellyfin.Plugin.WizarrReset.Reset.WizarrPasswordResetProvider';
+            const pinProvider = 'Jellyfin.Server.Implementations.Users.DefaultPasswordResetProvider';
+            const usesWizarr = (u) => u.Policy.PasswordResetProviderId === wizarrProvider;
+
+            function refreshUsers() {
+                return ApiClient.getUsers().then(function (users) {
+                    const admins = users.filter((u) => u.Policy.IsAdministrator).length;
+                    $('UserSummary').textContent = users.filter(usesWizarr).length + ' of ' + users.length +
+                        ' users get the Wizarr reset (' + admins + ' of them administrators).';
+                });
+            }
+
+            // Uses Jellyfin's REST API, which stays the same across 10.11 releases. Only the reset
+            // provider changes: the rest of each policy is sent back exactly as Jellyfin gave it.
+            function setProviders(choose) {
+                return ApiClient.getUsers().then(function (users) {
+                    const changes = users
+                        .map((u) => ({ user: u, provider: choose(u) }))
+                        .filter((c) => c.provider && c.provider !== c.user.Policy.PasswordResetProviderId);
+                    return changes.reduce((done, c) => done.then(() => ApiClient.updateUserPolicy(
+                        c.user.Id, Object.assign({}, c.user.Policy, { PasswordResetProviderId: c.provider }))), Promise.resolve());
+                }).then(refreshUsers);
+            }
+
+            function run(button, action) {
+                button.disabled = true;
+                action().catch((err) => { if (!(err && err.shown)) { Dashboard.alert('The request failed. See the server log.'); } })
+                    .finally(() => { button.disabled = false; });
+            }
+
+            // Filled from the saved settings before anything can be saved: an empty form must never
+            // overwrite them. Loads at once and again on every visit, since Jellyfin may fire
+            // 'pageshow' before this script has run.
+            let loaded = false;
+
+            function load() {
+                Dashboard.showLoadingMsg();
+                return ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                    textFields.forEach((f) => { $(f).value = config[f] || ''; });
+                    numberFields.forEach((f) => { $(f).value = config[f]; });
+                    checkFields.forEach((f) => { $(f).checked = !!config[f]; });
+                    secretFields.forEach((f) => {
+                        $(f).value = '';
+                        $(f).placeholder = config[f] ? 'Saved. Leave empty to keep it.' : '';
+                    });
+                    loaded = true;
+                    refreshUsers();
+                }).finally(() => Dashboard.hideLoadingMsg());
+            }
+
+            load();
+            page.addEventListener('pageshow', load);
+
+            // Saves the form. Resolves when Jellyfin has stored it; rejects, with a message shown, when it has not.
+            function save() {
+                if (!loaded) {
+                    Dashboard.alert('The settings are still loading. Try again in a moment.');
+                    return Promise.reject({ shown: true });
+                }
+
+                const form = $('WizarrResetForm');
+                if (!form.reportValidity()) {
+                    return Promise.reject({ shown: true }); // the browser already points at the bad field
+                }
+
+                Dashboard.showLoadingMsg();
+                return ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                    textFields.forEach((f) => { config[f] = $(f).value.trim(); });
+                    config.EmailBody = $('EmailBody').value;
+                    numberFields.forEach((f) => { const n = parseInt($(f).value, 10); if (!isNaN(n)) { config[f] = n; } });
+                    checkFields.forEach((f) => { config[f] = $(f).checked; });
+                    secretFields.forEach((f) => { if ($(f).value) { config[f] = $(f).value; } });
+                    if (!config.SmtpUsername) { config.SmtpPassword = ''; }
+                    return ApiClient.updatePluginConfiguration(pluginId, config).then(function () {
+                        secretFields.forEach((f) => {
+                            $(f).value = '';
+                            $(f).placeholder = config[f] ? 'Saved. Leave empty to keep it.' : '';
+                        });
+                    });
+                }).then(function () {
+                    Dashboard.hideLoadingMsg();
+                }, function (err) {
+                    Dashboard.hideLoadingMsg();
+                    Dashboard.alert('The settings were not saved. See the server log.');
+                    throw { shown: true, cause: err };
+                });
+            }
+
+            $('WizarrResetForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                save().then(() => Dashboard.processPluginConfigurationUpdateResult(), () => {});
+                return false;
+            });
+
+            $('CheckWizarr').addEventListener('click', function () {
+                run(this, () => save().then(() => post('Check/Wizarr', { Username: $('CheckUsername').value }))
+                    .then((r) => show('CheckWizarrResult', r)));
+            });
+            $('CheckEmail').addEventListener('click', function () {
+                run(this, () => save().then(() => post('Check/Email', { To: $('CheckEmailTo').value }))
+                    .then((r) => show('CheckEmailResult', r)));
+            });
+            $('AssignAll').addEventListener('click', function () {
+                const excludeAdmins = $('ExcludeAdministrators').checked;
+                run(this, () => setProviders((u) => (excludeAdmins && u.Policy.IsAdministrator)
+                    ? (usesWizarr(u) ? pinProvider : null)
+                    : wizarrProvider));
+            });
+            $('RestoreAll').addEventListener('click', function () {
+                run(this, () => setProviders((u) => (usesWizarr(u) ? pinProvider : null)));
+            });
+        })();
+    </script>
+</div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+[
+  {
+    "guid": "544ce727-0fa1-4fb2-b67a-e8cd0ef0def7",
+    "name": "Wizarr Password Reset",
+    "description": "Answers Jellyfin's \"Forgot password\" with a one-time Wizarr reset link sent by e-mail, instead of a PIN file on the server. Works from outside the local network. Needs Wizarr v2025.12.0 or later.",
+    "overview": "E-mailed Wizarr reset links instead of PIN files.",
+    "owner": "mstewart14",
+    "category": "Authentication",
+    "versions": []
+  }
+]
