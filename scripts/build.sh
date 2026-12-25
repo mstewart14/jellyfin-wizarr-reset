@@ -25,6 +25,8 @@ podman run --rm \
   '
 
 cp "$out/publish/Jellyfin.Plugin.WizarrReset.dll" "$pkg/"
+# Jellyfin shows <plugin folder>/<imagePath> on the plugin card; a catalog install saves the image under the same name.
+cp "$root/images/thumb.png" "$pkg/thumb.png"
 cat > "$pkg/meta.json" <<JSON
 {
   "category": "Authentication",
@@ -39,6 +41,7 @@ cat > "$pkg/meta.json" <<JSON
   "version": "$version.0",
   "status": "Active",
   "autoUpdate": false,
+  "imagePath": "thumb.png",
   "assemblies": ["Jellyfin.Plugin.WizarrReset.dll"]
 }
 JSON
