@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/mstewart14/jellyfin-wizarr-reset/main/manifest.json"><img alt="Add to Jellyfin: Plugin Repository" src="https://img.shields.io/badge/Add%20to%20Jellyfin-Plugin%20Repository-blue?logo=jellyfin&amp;style=for-the-badge"></a>
+  <a href="https://github.com/mstewart14/jellyfin-wizarr-reset/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/mstewart14/jellyfin-wizarr-reset?style=for-the-badge"></a>
 </p>
 
 # Wizarr Password Reset for Jellyfin
