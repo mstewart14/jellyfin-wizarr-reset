@@ -97,7 +97,7 @@ Under **Users**, press **Give all users the Wizarr reset**, and turn on **Give n
 accounts Wizarr creates later get it too. Administrators stay on Jellyfin's PIN reset while **Keep
 administrators on Jellyfin's PIN reset** is on (the default), so e-mail is never a way into an admin account.
 
-### 5. Test it for real
+### 5. Test it
 
 From a phone on mobile data, press **Forgot password** for a non-admin user, open the e-mailed link, set a new
 password and log in with it. That covers every step, including outside access to `/reset/`.
